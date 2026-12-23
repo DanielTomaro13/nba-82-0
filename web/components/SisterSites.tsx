@@ -1,7 +1,8 @@
 /**
  * Cross-site strip linking every project in the "0 Series". The same bar lives
  * on each sibling so all of them point at one another. MarketMover sits at the
- * end as a cross-promo (mark + name), separate from the series list.
+ * end as a cross-promo (mark + name), separate from the series list. Daniel
+ * Tomaro's portfolio follows as a personal credit, also set apart from the series.
  */
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -10,6 +11,11 @@ type Site = {
   label: string;
   href: string;
   mark?: string;
+};
+
+const PORTFOLIO = {
+  label: "Daniel Tomaro",
+  href: "https://danieltomaro.com",
 };
 
 const SITES: Site[] = [
@@ -64,6 +70,17 @@ export default function SisterSites({ active }: { active: string }) {
             )}
           </span>
         ))}
+        <span style={{ display: "inline-flex", alignItems: "center" }}>
+          <span aria-hidden="true" style={{ width: 1, alignSelf: "stretch", background: "var(--border)", margin: "3px 6px" }} />
+          <a
+            className="sister-link"
+            href={PORTFOLIO.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {PORTFOLIO.label}
+          </a>
+        </span>
       </div>
     </div>
   );
